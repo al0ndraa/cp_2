@@ -16,7 +16,6 @@ function fetchProductsThen(){
         handleError(error);
      });
 }
-
 async function fetchProductsAsync(){
     try{
         const response =await fetch('https://www.course-api.com/javascript-store-products');
@@ -30,19 +29,26 @@ async function fetchProductsAsync(){
         handleError(error);
     }
 }
-function displayProducts(products)  {
-    container.innerHTML = "";
-    products.slice(0, 5).forEach( (p) => {
-        const {name, price} = p.fields;
-        const imageURL = getImageUrl(p.fields);
-        const card = document.createElement("div");
-        card.className = "product-card";
-        card.innerHTML = `
-        <img class="product-image" src="${imageURL}" alt="${escapeHtml(name)}">
-        <div class=product-name">${escapeHtml(name)}</div>
-        <div class="product-price">$${(price/100).toFixes(2)}</div>
-        `;
-        container.appendChild(card);
-});
-statusEl.textContent = "Showing first 5 products."
-};
+//?needed to research how to do (not sure if this is correct)
+function displayProducts(products) {
+  const container = document.getElementById('product-container');
+     container.innerHTML = '';
+  const productsToShow = products.slice(0, 10);
+  productsToShow.forEach(product => {
+    const card = document.createElement('div');
+        card.className = 'product-card';
+    const img = document.createElement('img');
+    img.src = product.image;
+    img.alt = product.name;
+    const name = document.createElement('h2');
+    name.textContent = product.name;
+    const price = document.createElement('p');
+    price.textContent = `$${product.price}`;
+        card.appendChild(img);
+        card.appendChild(name);
+        card.appendChild(price);
+    container.appendChild(card);
+  });
+}
+fetchProductsThen();
+fetchProductsAsync();
